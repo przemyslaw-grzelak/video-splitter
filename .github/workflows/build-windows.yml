@@ -40,13 +40,8 @@ jobs:
           Copy-Item "$($binDir.FullName)\ffmpeg.exe" -Destination "dist\VideoSplitter\"
           Copy-Item "$($binDir.FullName)\ffprobe.exe" -Destination "dist\VideoSplitter\"
 
-      - name: Spakuj do paczki ZIP (portable)
-        shell: pwsh
-        run: |
-          Compress-Archive -Path "dist\VideoSplitter\*" -DestinationPath "VideoSplitter_Windows_portable.zip" -Force
-
       - name: Wystaw paczkę do pobrania
         uses: actions/upload-artifact@v4
         with:
           name: VideoSplitter_Windows_portable
-          path: VideoSplitter_Windows_portable.zip
+          path: dist/VideoSplitter/
